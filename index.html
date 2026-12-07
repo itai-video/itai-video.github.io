@@ -6,7 +6,6 @@
 <meta name="description" content="סרטוני אווירה, סרטוני AI, תמונות סטודיו וסרטוני דיבור למספרות ולעסקים קטנים.">
 <meta property="og:title" content="ITAI · VIDEO EDITOR">
 <meta property="og:description" content="סרטונים שעוצרים את הגלילה. סרטוני אווירה, AI ותמונות סטודיו למספרות.">
-<meta property="og:image" content="https://itai-video.github.io/media/glow-1.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#17191d">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
@@ -76,6 +75,8 @@ a{color:inherit}
 .slides{height:70%;-webkit-mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.6) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 52%,rgba(0,0,0,.6) 75%,transparent 100%)}
 .slides{height:78%;-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 75%,transparent 100%)}
 .hero2 h1 b{display:block}
+.slides{-webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.75) 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.75) 78%,transparent 100%)}
+.slides{-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 75%,transparent 100%)}
 .fanbox{position:relative;min-width:0}
 .fan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px calc(50% - min(24vw,125px)) 44px;scrollbar-width:none;align-items:center}
 .fan::-webkit-scrollbar{display:none}
@@ -160,7 +161,7 @@ footer{padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px));t
 
 
 <header class="hero2">
-  <div class="slides" id="slides"><img class="slide on" src="media/vibe-11.jpg" data-l="סרטוני אווירה" alt=""><img class="slide" src="media/talk-04.jpg" data-l="סרטוני דיבור" alt=""><img class="slide" src="media/vibe-13.jpg" data-l="סרטוני אווירה" alt=""><img class="slide" src="media/talk-08.jpg" data-l="סרטוני דיבור" alt=""></div>
+  <div class="slides" id="slides"><video class="slide on" src="media/hv1.mp4" poster="media/hv1.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="auto" autoplay></video><video class="slide" src="media/hv5.mp4" poster="media/hv5.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="auto"></video><video class="slide" src="media/hv3.mp4" poster="media/hv3.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv2.mp4" poster="media/hv2.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv6.mp4" poster="media/hv6.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv4.mp4" poster="media/hv4.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv7.mp4" poster="media/hv7.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video></div>
   <div class="shade"></div>
   <div class="brand corner">ITAI · VIDEO EDITOR</div>
   <div class="hero2in">
@@ -254,7 +255,8 @@ const fan=[cats[1],cats[0],...cats.slice(2)];
 const pos=[[-20,0,-14],[12,14,-7],[34,26,0],[56,14,7],[78,0,14]];
 document.getElementById('fan').innerHTML=fan.map((f,i)=>`<a class="reel" href="#${f.id}">${(f.vids||f.imgs)?`<img src="media/${(f.vids||f.imgs)[0]}.jpg" alt="">`:reelSvg(f.hex,f.ic)}<span>${f.name}</span></a>`).join('');
 {const sl=[...document.querySelectorAll('#slides .slide')],lb=document.getElementById('nowLabel');let k=0;
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sl.length>1)setInterval(()=>{sl[k].classList.remove('on');k=(k+1)%sl.length;sl[k].classList.add('on');lb.textContent=sl[k].dataset.l},5000);}
+ const pl=v=>{try{v.muted=true;v.currentTime=0;const p=v.play();p&&p.catch(()=>{})}catch(e){}};pl(sl[0]);
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&sl.length>1)setInterval(()=>{const old=sl[k];k=(k+1)%sl.length;const nx=sl[k];pl(nx);nx.classList.add('on');old.classList.remove('on');lb.textContent=nx.dataset.l;setTimeout(()=>{try{old.pause()}catch(e){}},2000);const n2=sl[(k+1)%sl.length];if(n2.preload!=='auto')n2.preload='auto'},5000);}
 {const fe=document.getElementById('fan'),rs=[...fe.children];let cur=1;
  const paint=()=>{const fc=fe.getBoundingClientRect();const mid=fc.left+fc.width/2;let best=0,bd=1e9;
   rs.forEach((r,k)=>{const b=r.getBoundingClientRect();const d=(b.left+b.width/2-mid)/b.width;const a=Math.min(Math.abs(d),2);
