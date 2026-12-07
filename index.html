@@ -77,6 +77,14 @@ a{color:inherit}
 .hero2 h1 b{display:block}
 .slides{-webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.75) 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.75) 78%,transparent 100%)}
 .slides{-webkit-mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 38%,rgba(0,0,0,.75) 55%,rgba(0,0,0,.35) 75%,transparent 100%)}
+.hero2{height:auto;min-height:0;display:flex;flex-direction:column}
+.slides{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:9/16;max-height:82svh;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}
+.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.shade{height:120px;background:linear-gradient(180deg,rgba(23,25,29,.6),rgba(23,25,29,0))}
+.hero2in{position:relative;inset:auto;padding-top:18px}
+@media(min-width:700px){.slides{width:auto;height:82svh}}
+.slides{width:min(100%,calc(75svh*0.5625));height:auto;max-height:none;border-radius:0 0 18px 18px}
+@media(min-width:700px){.slides{width:calc(75svh*0.5625);height:auto}}
 .fanbox{position:relative;min-width:0}
 .fan{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px calc(50% - min(24vw,125px)) 44px;scrollbar-width:none;align-items:center}
 .fan::-webkit-scrollbar{display:none}
@@ -161,7 +169,7 @@ footer{padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px));t
 
 
 <header class="hero2">
-  <div class="slides" id="slides"><video class="slide on" src="media/hv1.mp4" poster="media/hv1.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="auto" autoplay></video><video class="slide" src="media/hv5.mp4" poster="media/hv5.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="auto"></video><video class="slide" src="media/hv3.mp4" poster="media/hv3.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv2.mp4" poster="media/hv2.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv6.mp4" poster="media/hv6.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv4.mp4" poster="media/hv4.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv7.mp4" poster="media/hv7.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video></div>
+  <div class="slides" id="slides"><video class="slide on" src="media/hv1.mp4" poster="media/hv1.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="auto" autoplay></video><video class="slide" src="media/hv5.mp4" poster="media/hv5.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="auto"></video><video class="slide" src="media/hv9.mp4" poster="media/hv9.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv6.mp4" poster="media/hv6.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv2.mp4" poster="media/hv2.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv10.mp4" poster="media/hv10.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv7.mp4" poster="media/hv7.jpg" data-l="סרטוני אווירה" muted playsinline loop preload="metadata"></video><video class="slide" src="media/hv4.mp4" poster="media/hv4.jpg" data-l="סרטוני דיבור" muted playsinline loop preload="metadata"></video></div>
   <div class="shade"></div>
   <div class="brand corner">ITAI · VIDEO EDITOR</div>
   <div class="hero2in">
