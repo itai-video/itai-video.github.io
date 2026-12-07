@@ -38,7 +38,10 @@ a{color:inherit}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .brand{font:600 13px Assistant;color:var(--gold);letter-spacing:.18em}
 .hero h1{font-size:clamp(40px,6vw,70px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:16px 0 18px}
-.hero h1 b{color:inherit;font-weight:300}
+.hero h1 b{color:inherit;font-weight:300;display:block}
+.promo-pill{display:inline-block;margin-bottom:18px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(191,200,212,.08);color:var(--ink);font:600 14px Assistant,sans-serif;text-decoration:none}
+#promo{scroll-margin-top:64px}
+.promo-pill:hover{background:rgba(191,200,212,.16)}
 .hero p{color:var(--mute);font-size:18px;font-weight:300;max-width:30em;margin:0 0 28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .fanbox{position:relative;min-width:0}
@@ -127,9 +130,10 @@ footer{padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px));t
 <header class="band hero">
   <div class="wrap">
     <div>
+      <a class="promo-pill" href="#promo">🔥 מבצע: סרטון AI + סרטון אווירה ב-₪600 ←</a>
       <div class="brand">ITAI · VIDEO EDITOR</div>
-      <h1>סרטונים שעוצרים את <b>הגלילה</b></h1>
-      <p>סרטוני אווירה, סרטוני AI, תמונות סטודיו וסרטוני דיבור למספרות ולעסקים קטנים. מתסריט, דרך יום צילום ועד עריכה מוכנה לאינסטגרם.</p>
+      <h1>סרטונים שמביאים <b>לקוחות למספרה</b></h1>
+      <p>סרטונים למספרות ולעסקים, מהתסריט ועד העריכה.</p>
       <div class="cta">
         <a class="btn wa" href="https://wa.me/972586622776?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener">דברו איתי בוואטסאפ</a>
         <a class="btn ghost" href="#vibe">לעבודות שלי</a>
