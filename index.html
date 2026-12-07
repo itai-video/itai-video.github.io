@@ -213,10 +213,10 @@ const icons={
  quote:'<text x="55" y="120" text-anchor="middle" font-size="110" font-family="Rubik" font-weight="900" fill="#fff">״</text>'
 };
 const reelSvg=(hex,ic)=>`<svg viewBox="0 0 110 196" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${ic}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${hex}" stop-opacity=".55"/><stop offset=".7" stop-color="#1d2025"/></linearGradient></defs><rect width="110" height="196" fill="#131519"/><rect width="110" height="196" fill="url(#g${ic})"/><g opacity=".9">${icons[ic]}</g></svg>`;
-const fan=[...cats];
+const fan=[cats[1],cats[0],...cats.slice(2)];
 const pos=[[-20,0,-14],[12,14,-7],[34,26,0],[56,14,7],[78,0,14]];
 document.getElementById('fan').innerHTML=fan.map((f,i)=>`<a class="reel" href="#${f.id}">${(f.vids||f.imgs)?`<img src="media/${(f.vids||f.imgs)[0]}.jpg" alt="">`:reelSvg(f.hex,f.ic)}<span>${f.name}</span></a>`).join('');
-{const fe=document.getElementById('fan'),rs=[...fe.children];let cur=0;
+{const fe=document.getElementById('fan'),rs=[...fe.children];let cur=1;
  const paint=()=>{const fc=fe.getBoundingClientRect();const mid=fc.left+fc.width/2;let best=0,bd=1e9;
   rs.forEach((r,k)=>{const b=r.getBoundingClientRect();const d=(b.left+b.width/2-mid)/b.width;const a=Math.min(Math.abs(d),2);
    r.style.transform=`translateY(${a*18}px) rotate(${d*7}deg) scale(${1-a*.14})`;r.style.zIndex=10-Math.round(a*3);r.style.opacity=1-a*.25;if(Math.abs(d)<bd){bd=Math.abs(d);best=k}});cur=best};
@@ -224,9 +224,9 @@ document.getElementById('fan').innerHTML=fan.map((f,i)=>`<a class="reel" href="#
  fe.addEventListener('scroll',()=>requestAnimationFrame(paint),{passive:true});
  document.getElementById('fanPrev').onclick=()=>go(cur-1);document.getElementById('fanNext').onclick=()=>go(cur+1);
  fe.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(cur+1);if(e.key==='ArrowRight')go(cur-1)});
- const start=()=>{fe.scrollLeft+=rs[0].getBoundingClientRect().left+rs[0].offsetWidth/2-fe.getBoundingClientRect().left-fe.clientWidth/2;paint()};
+ const start=()=>{fe.scrollLeft+=rs[1].getBoundingClientRect().left+rs[1].offsetWidth/2-fe.getBoundingClientRect().left-fe.clientWidth/2;paint()};
  start();addEventListener('load',start);new ResizeObserver(paint).observe(fe);}
-document.getElementById('tabs').innerHTML=fan.map(f=>`<a href="#${f.id}" style="--c:${f.hex}">${f.name}</a>`).join('');
+document.getElementById('tabs').innerHTML=cats.map(f=>`<a href="#${f.id}" style="--c:${f.hex}">${f.name}</a>`).join('');
 const tracks=cats.map(t=>`<section class="band track" id="${t.id}" style="--c:${t.c}"><div class="wrap">
  <div class="thead"><div><h2><i>●</i> ${t.name}</h2><p>${t.desc}</p></div>
  <div class="arrows"><button data-r="${t.id}" data-d="1" aria-label="הקודם">→</button><button data-r="${t.id}" data-d="-1" aria-label="הבא">←</button></div></div>
