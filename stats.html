@@ -45,7 +45,7 @@ a{color:var(--silver)}
   <div class="brand">ITAI · VIDEO EDITOR</div>
   <h1>הנתונים של האתר</h1>
   <p class="sub" id="upd">טוען…</p>
-  <div class="warn" id="warn" hidden><b>עוד אין נתונים להציג</b>אם זה נמשך: ב-GoatCounter צריך להפעיל בהגדרות את האפשרות <b style="display:inline">Allow adding visitor counts on your website</b> וללחוץ Save.</div>
+  <div class="warn" id="warn" hidden><b>הדף לא מצליח לקבל נתונים מ-GoatCounter</b>צריך להפעיל ב-GoatCounter, בהגדרות (Settings), את האפשרות <b style="display:inline">Allow adding visitor counts on your website</b> וללחוץ Save.</div>
   <div class="tabs" id="tabs">
     <button data-r="1" aria-pressed="true">היום</button>
     <button data-r="7" aria-pressed="false">7 ימים</button>
@@ -79,7 +79,7 @@ async function get(path){
   let q='';
   if(range>0){const s=new Date();s.setDate(s.getDate()-(range-1));q='?start='+day(s)+'&end='+day(new Date())}
   try{const r=await fetch(BASE+encodeURIComponent(path)+'.json'+q,{cache:'no-store'});
-    if(r.status===404)return 0; if(!r.ok)return null;
+    if(r.status===404){okAny=true;return 0} if(!r.ok)return null;
     const j=await r.json();okAny=true;return parseInt(String(j.count||'0').replace(/[^0-9]/g,''))||0}
   catch(e){return null}
 }
