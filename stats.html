@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>הנתונים של האתר</title>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17191d;--card:#1f2227;--ink:#eef1f5;--mute:#a9b1bc;--line:rgba(191,200,212,.16);--silver:#BFC8D4;--green:#3fd17a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Assistant,Arial,sans-serif;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:760px;margin:0 auto}
+.brand{letter-spacing:.2em;font-size:12px;color:var(--silver);text-align:center}
+h1{font:800 32px/1.1 Assistant;margin:8px 0 4px;text-align:center}
+.sub{color:var(--mute);text-align:center;margin:0 0 18px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:18px}
+.tabs button{border:0;background:transparent;color:var(--mute);font:600 15px Assistant;padding:10px 4px;border-radius:10px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,#e8edf3,#9fa9b6);color:#17191d}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tile b{display:block;font:800 38px/1 Assistant;font-variant-numeric:tabular-nums}
+.tile span{color:var(--mute);font-size:14px}
+.tile.hi b{color:var(--green)}
+h2{font:700 20px Assistant;margin:26px 0 10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .n{font-size:15px}
+.row .v{font:700 16px Assistant;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(191,200,212,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9fa9b6,#e8edf3);border-radius:6px}
+.vid{grid-template-columns:44px minmax(0,1fr) auto}
+.vid img{width:44px;height:58px;object-fit:cover;border-radius:8px;grid-row:span 2}
+.vid .bar{grid-column:2/-1}
+.empty{color:var(--mute);padding:14px 0;text-align:center;font-size:15px}
+.note{color:var(--mute);font-size:13px;text-align:center;margin-top:26px}
+.warn{background:#2a2410;border:1px solid #6b5a22;color:#f3e2a8;border-radius:14px;padding:14px;margin-bottom:18px;font-size:15px}
+.warn b{display:block;margin-bottom:4px}
+a{color:var(--silver)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">ITAI · VIDEO EDITOR</div>
+  <h1>הנתונים של האתר</h1>
+  <p class="sub" id="upd">טוען…</p>
+  <div class="warn" id="warn" hidden><b>עוד אין נתונים להציג</b>אם זה נמשך: ב-GoatCounter צריך להפעיל בהגדרות את האפשרות <b style="display:inline">Allow adding visitor counts on your website</b> וללחוץ Save.</div>
+  <div class="tabs" id="tabs">
+    <button data-r="1" aria-pressed="true">היום</button>
+    <button data-r="7" aria-pressed="false">7 ימים</button>
+    <button data-r="30" aria-pressed="false">30 יום</button>
+    <button data-r="0" aria-pressed="false">הכל</button>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b id="tVisits">–</b><span>כניסות לאתר</span></div>
+    <div class="tile hi"><b id="tWa">–</b><span>לחיצות על וואטסאפ</span></div>
+    <div class="tile"><b id="tRate">–</b><span>מתוך הנכנסים פנו בוואטסאפ</span></div>
+    <div class="tile"><b id="tVid">–</b><span>הפעלות סרטונים</span></div>
+  </div>
+  <h2>💬 על איזה כפתור לחצו</h2>
+  <div class="box" id="waList"></div>
+  <h2>▶️ הסרטונים הכי נצפים</h2>
+  <div class="box" id="vidList"></div>
+  <h2>🗂️ לאן עברו באתר</h2>
+  <div class="box" id="navList"></div>
+  <p class="note">הנתונים מגיעים מ-GoatCounter ומתעדכנים תוך כמה דקות.<br>לפירוט מלא (מאיפה הגיעו, מכשירים): <a href="https://itai-video.goatcounter.com" target="_blank" rel="noopener">GoatCounter</a></p>
+</div>
+<script>
+{
+const BASE='https://itai-video.goatcounter.com/counter/';
+const WA=[{"p": "whatsapp/float", "n": "הכפתור הצף בפינה"}, {"p": "whatsapp/דברו איתי בוואטסאפ", "n": "\"דברו איתי בוואטסאפ\" למעלה"}, {"p": "whatsapp/אני רוצה את המבצע", "n": "\"אני רוצה את המבצע\""}, {"p": "whatsapp/אני רוצה עם התוספת ←", "n": "\"אני רוצה עם התוספת\""}, {"p": "whatsapp/שלח הודעה בוואטסאפ", "n": "\"שלח הודעה\" בתחתית"}], VIDS=[{"p": "video/vibe-02", "img": "media/vibe-02.jpg", "n": "אווירה 1"}, {"p": "video/vibe-03", "img": "media/vibe-03.jpg", "n": "אווירה 2"}, {"p": "video/vibe-04", "img": "media/vibe-04.jpg", "n": "אווירה 3"}, {"p": "video/vibe-05", "img": "media/vibe-05.jpg", "n": "אווירה 4"}, {"p": "video/vibe-06", "img": "media/vibe-06.jpg", "n": "אווירה 5"}, {"p": "video/vibe-07", "img": "media/vibe-07.jpg", "n": "אווירה 6"}, {"p": "video/vibe-08", "img": "media/vibe-08.jpg", "n": "אווירה 7"}, {"p": "video/vibe-09", "img": "media/vibe-09.jpg", "n": "אווירה 8"}, {"p": "video/vibe-10", "img": "media/vibe-10.jpg", "n": "אווירה 9"}, {"p": "video/vibe-11", "img": "media/vibe-11.jpg", "n": "אווירה 10"}, {"p": "video/vibe-12", "img": "media/vibe-12.jpg", "n": "אווירה 11"}, {"p": "video/vibe-13", "img": "media/vibe-13.jpg", "n": "אווירה 12"}, {"p": "video/vibe-14", "img": "media/vibe-14.jpg", "n": "אווירה 13"}, {"p": "video/vibe-15", "img": "media/vibe-15.jpg", "n": "אווירה 14"}, {"p": "video/vibe-16", "img": "media/vibe-16.jpg", "n": "אווירה 15"}, {"p": "video/vibe-17", "img": "media/vibe-17.jpg", "n": "אווירה 16"}, {"p": "video/talk-1", "img": "media/talk-1.jpg", "n": "דיבור 1"}, {"p": "video/talk-02", "img": "media/talk-02.jpg", "n": "דיבור 2"}, {"p": "video/talk-03", "img": "media/talk-03.jpg", "n": "דיבור 3"}, {"p": "video/talk-04", "img": "media/talk-04.jpg", "n": "דיבור 4"}, {"p": "video/talk-05", "img": "media/talk-05.jpg", "n": "דיבור 5"}, {"p": "video/talk-06", "img": "media/talk-06.jpg", "n": "דיבור 6"}, {"p": "video/talk-07", "img": "media/talk-07.jpg", "n": "דיבור 7"}, {"p": "video/talk-08", "img": "media/talk-08.jpg", "n": "דיבור 8"}, {"p": "video/talk-09", "img": "media/talk-09.jpg", "n": "דיבור 9"}, {"p": "video/talk-10", "img": "media/talk-10.jpg", "n": "דיבור 10"}, {"p": "video/talk-11", "img": "media/talk-11.jpg", "n": "דיבור 11"}, {"p": "video/talk-12", "img": "media/talk-12.jpg", "n": "דיבור 12"}, {"p": "video/ai-1", "img": "media/ai-1.jpg", "n": "AI 1"}, {"p": "video/glow-1", "img": "media/glow-1.jpg", "n": "סטודיו 1"}], NAV=[{"p": "nav/vibe", "n": "סרטוני אווירה"}, {"p": "nav/talk", "n": "סרטוני דיבור"}, {"p": "nav/story", "n": "עיצובי סטורי"}, {"p": "nav/ai", "n": "סרטוני AI"}, {"p": "nav/studio", "n": "תמונות סטודיו"}, {"p": "nav/promo", "n": "המבצע"}];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const day=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let range=1,okAny=false;
+async function get(path){
+  let q='';
+  if(range>0){const s=new Date();s.setDate(s.getDate()-(range-1));q='?start='+day(s)+'&end='+day(new Date())}
+  try{const r=await fetch(BASE+encodeURIComponent(path)+'.json'+q,{cache:'no-store'});
+    if(r.status===404)return 0; if(!r.ok)return null;
+    const j=await r.json();okAny=true;return parseInt(String(j.count||'0').replace(/[^0-9]/g,''))||0}
+  catch(e){return null}
+}
+function rows(el,items,withImg){
+  const max=Math.max(1,...items.map(i=>i.v||0));
+  const shown=items.filter(i=>i.v>0);
+  if(!shown.length){el.innerHTML='<div class="empty">עוד אין לחיצות בתקופה הזאת</div>';return}
+  el.innerHTML=shown.map(i=>`<div class="row${withImg?' vid':''}">${withImg?`<img src="${esc(i.img)}" alt="" loading="lazy">`:''}<span class="n">${esc(i.n)}</span><span class="v">${i.v.toLocaleString('he-IL')}</span><div class="bar"><i style="width:${Math.round(i.v/max*100)}%"></i></div></div>`).join('');
+}
+async function load(){
+  okAny=false;$('upd').textContent='טוען…';
+  const [visits,...rest]=await Promise.all([get('TOTAL'),...WA.map(w=>get(w.p)),...VIDS.map(v=>get(v.p)),...NAV.map(n=>get(n.p))]);
+  const wa=WA.map((w,i)=>({...w,v:rest[i]||0}));
+  const vids=VIDS.map((v,i)=>({...v,v:rest[WA.length+i]||0})).sort((a,b)=>b.v-a.v).slice(0,10);
+  const nav=NAV.map((n,i)=>({...n,v:rest[WA.length+VIDS.length+i]||0})).sort((a,b)=>b.v-a.v);
+  const waSum=wa.reduce((s,x)=>s+x.v,0), vidSum=VIDS.reduce((s,v,i)=>s+(rest[WA.length+i]||0),0);
+  $('tVisits').textContent=visits==null?'–':visits.toLocaleString('he-IL');
+  $('tWa').textContent=waSum.toLocaleString('he-IL');
+  $('tRate').textContent=visits?Math.round(waSum/visits*100)+'%':'–';
+  $('tVid').textContent=vidSum.toLocaleString('he-IL');
+  rows($('waList'),wa.sort((a,b)=>b.v-a.v));rows($('vidList'),vids,true);rows($('navList'),nav);
+  $('warn').hidden=okAny;
+  const t=new Date();$('upd').textContent='עודכן ב-'+pad(t.getHours())+':'+pad(t.getMinutes());
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;range=+b.dataset.r;[...$('tabs').children].forEach(x=>x.setAttribute('aria-pressed',x===b));load()});
+load();
+}
+</script>
+</body>
+</html>
