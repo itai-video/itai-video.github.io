@@ -240,7 +240,8 @@ footer{padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px));t
   </div>
 </section>
 
-<footer>ITAI · VIDEO EDITOR · סרטונים למספרות ולעסקים קטנים</footer>
+<footer>ITAI · VIDEO EDITOR · סרטונים למספרות ולעסקים קטנים<br><small style="opacity:.7">האתר משתמש בכלי מדידה אנונימיים לשיפור החוויה.</small></footer>
+<script data-goatcounter="https://itai-video.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <a class="float" href="https://wa.me/972586622776?text=%D7%94%D7%99%D7%99%20%D7%90%D7%99%D7%AA%D7%99%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%D7%9A%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D" target="_blank" rel="noopener" aria-label="וואטסאפ" style="background:var(--gold)">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>
@@ -248,6 +249,11 @@ footer{padding:22px max(5vw,16px) calc(22px + env(safe-area-inset-bottom,0px));t
 
 <script>
 {
+function gcEv(path,title){try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:path,title:title,event:true})}catch(e){}}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href')||'';
+ if(h.includes('wa.me')){const t=(a.textContent||'').trim()||'כפתור צף';gcEv('whatsapp/'+(a.classList.contains('float')?'float':t.slice(0,30)),'לחיצה על וואטסאפ')}
+ else if(h.startsWith('#')&&h.length>1){gcEv('nav/'+h.slice(1),'מעבר לקטגוריה')}},true);
+
 const cats=[
  {id:'vibe',name:'סרטוני אווירה',c:'var(--gold)',hex:'#BFC8D4',desc:'יום עבודה במספרה, מוזיקה, קאטים על הביט. הסרטון שגורם לאנשים לרצות להיות שם.',n:0,vids:['vibe-02', 'vibe-03', 'vibe-04', 'vibe-05', 'vibe-06', 'vibe-07', 'vibe-08', 'vibe-09', 'vibe-10', 'vibe-11', 'vibe-12', 'vibe-13', 'vibe-14', 'vibe-15', 'vibe-16', 'vibe-17'],ic:'scissors'},
  {id:'talk',name:'סרטוני דיבור',c:'var(--gold)',hex:'#9aa4b2',desc:'מדברים למצלמה, עם כתוביות בעברית ועריכה קצבית.',n:0,vids:['talk-1', 'talk-02', 'talk-03', 'talk-04', 'talk-05', 'talk-06', 'talk-07', 'talk-08', 'talk-09', 'talk-10', 'talk-11', 'talk-12'],ic:'mic'},
@@ -291,7 +297,7 @@ const reviews=`<section class="band track" id="reviews" style="--c:var(--rose)">
 </div></section>`;
 document.getElementById('tracks').innerHTML=tracks;
 document.querySelectorAll('.clip.real:not(.pic)').forEach(c=>{const v=c.querySelector('video'),b=c.querySelector('.play');
- b.onclick=()=>{document.querySelectorAll('.clip.real video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.play().catch(()=>{});c.classList.add('on')};
+ b.onclick=()=>{gcEv('video/'+(v.getAttribute('src')||'').split('/').pop().replace('.mp4',''),'הפעלת סרטון');document.querySelectorAll('.clip.real video').forEach(o=>{if(o!==v)o.pause()});v.controls=true;v.play().catch(()=>{});c.classList.add('on')};
  v.addEventListener('pause',()=>{if(v.ended){c.classList.remove('on');v.controls=false}});});
 document.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{const r=document.getElementById('r-'+b.dataset.r);r.scrollBy({left:b.dataset.d*r.clientWidth*.8,behavior:'smooth'})});
 document.querySelectorAll('.rail').forEach(r=>r.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();r.scrollBy({left:(e.key==='ArrowLeft'?-1:1)*r.clientWidth*.8,behavior:'smooth'})}}));
